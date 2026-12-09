@@ -1,6 +1,6 @@
 // Lexical Pidana (versi publik). Dibuat otomatis oleh build.mjs; jangan diubah manual.
-const CACHE = 'lexical-pidana-49891fd537d2';
-const AWAL = ["./","./index.html","./app.3e43c8eda605.lpx","./data/kuhp.51aa517625d1.lpx","./data/lampiran.35c3ba5e9f23.lpx","./manifest.webmanifest","./icons/icon-192.png","./icons/apple-touch-icon.png","./icons/favicon-32.png"];
+const CACHE = 'lexical-pidana-e530d3ebca0b';
+const AWAL = ["./","./index.html","./app.82ba8298ee4a.lpx","./data/kuhp.51aa517625d1.lpx","./data/lampiran.35c3ba5e9f23.lpx","./manifest.webmanifest","./icons/icon-192.png","./icons/apple-touch-icon.png","./icons/favicon-32.png"];
 const CDN = ["https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js","https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"];
 self.addEventListener('install', (e) => {
   self.skipWaiting();
