@@ -1,10 +1,9 @@
 // Lexical Pidana (versi publik). Dibuat otomatis oleh build.mjs; jangan diubah manual.
-const CACHE = 'lexical-pidana-e530d3ebca0b';
-const AWAL = ["./","./index.html","./app.82ba8298ee4a.lpx","./data/kuhp.51aa517625d1.lpx","./data/lampiran.35c3ba5e9f23.lpx","./manifest.webmanifest","./icons/icon-192.png","./icons/apple-touch-icon.png","./icons/favicon-32.png"];
-const CDN = ["https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js","https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"];
+const CACHE = 'lexical-pidana-5c569b8ef8dc';
+const AWAL = ["./","./index.html","./app.61b7f0aba428.lpx","./data/kuhp.51aa517625d1.lpx","./data/lampiran.35c3ba5e9f23.lpx","./manifest.webmanifest","./icons/icon-192.png","./icons/apple-touch-icon.png","./icons/favicon-32.png","./lib/react.d949f1c3687a.js","./lib/react-dom.35f4f974f4b2.js"];
 self.addEventListener('install', (e) => {
   self.skipWaiting();
-  e.waitUntil(caches.open(CACHE).then((c) => Promise.all([...AWAL, ...CDN].map((u) => c.add(new Request(u, { cache: 'reload' })).catch(() => {})))));
+  e.waitUntil(caches.open(CACHE).then((c) => Promise.all(AWAL.map((u) => c.add(new Request(u, { cache: 'reload' })).catch(() => {})))));
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('lexical-pidana') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
@@ -40,9 +39,9 @@ self.addEventListener('fetch', (e) => {
   if (r.method !== 'GET') return;
   const u = new URL(r.url);
   const sama = u.origin === location.origin;
-  if (!(sama || u.hostname === 'cdnjs.cloudflare.com' || u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com')) return;
+  if (!sama) return; // situs publik tidak memuat apa pun dari penyedia lain
   if (r.mode === 'navigate' || halaman(u)) { e.respondWith(jaringanDulu(r)); return; }
   if (sama && u.pathname.endsWith('/layanan.txt')) return; // alamat layanan selalu dibaca langsung dari jaringan
-  if (sama && u.pathname.endsWith('.lpx')) { e.respondWith(simpananDulu(r)); return; }
+  if (u.pathname.endsWith('.lpx') || (u.pathname.includes('/lib/') && u.pathname.endsWith('.js'))) { e.respondWith(simpananDulu(r)); return; } // nama berisi sidik isi
   e.respondWith(basiSambilPerbarui(r, e));
 });
