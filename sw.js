@@ -1,6 +1,6 @@
 // Lexical Pidana (versi publik). Dibuat otomatis oleh build.mjs; jangan diubah manual.
-const CACHE = 'lexical-pidana-f612a1421786';
-const AWAL = ["./","./index.html","./app.6a0ab1b36b92.lpx","./data/kuhp.51aa517625d1.lpx","./data/lampiran.35c3ba5e9f23.lpx","./manifest.webmanifest","./icons/icon-192.png","./icons/apple-touch-icon.png","./icons/favicon-32.png","./lib/react.d949f1c3687a.js","./lib/react-dom.35f4f974f4b2.js"];
+const CACHE = 'lexical-pidana-df120aa8e884';
+const AWAL = ["./","./index.html","./app.b5bb326a4ffb.lpx","./data/kuhp.51aa517625d1.lpx","./data/lampiran.35c3ba5e9f23.lpx","./manifest.webmanifest","./icons/icon-192.png","./icons/apple-touch-icon.png","./icons/favicon-32.png","./lib/react.d949f1c3687a.js","./lib/react-dom.35f4f974f4b2.js"];
 self.addEventListener('install', (e) => {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then((c) => Promise.all(AWAL.map((u) => c.add(new Request(u, { cache: 'reload' })).catch(() => {})))));
