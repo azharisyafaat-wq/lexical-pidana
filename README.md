@@ -1,5 +1,7 @@
 # Lexical Pidana
 
-Situs aplikasi Lexical Pidana milik Syafaat Law Firm. Isi aplikasi dan data di repositori ini terenkripsi; aplikasi hanya dapat dibuka oleh pengguna terdaftar yang masuk dengan kode email.
+Situs aplikasi Lexical Pidana milik Syafaat Law Firm sudah dihentikan sejak 20 Desember 2026, dan layanan masuknya sudah ditutup.
 
-Alamat layanan masuk (fungsi Supabase) disimpan di berkas layanan.txt.
+Halaman di alamat ini hanya berisi pemberitahuan. Pada perangkat yang pernah memasang aplikasi, halaman ini menghapus salinan aplikasi serta sesi dan kunci akses yang tersimpan. Data kerja di perangkat tidak dihapus dan dapat diunduh pengguna dari halaman ini.
+
+Riwayat repositori disimpan sebagai arsip. Berkas aplikasi lama di dalam riwayat tetap terenkripsi.
